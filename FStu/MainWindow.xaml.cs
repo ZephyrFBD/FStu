@@ -1,31 +1,56 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License.
+
+using System.Net.Http;
+using FStu.Pages;
+using FStu.Services;
+using FStu.ViewModels;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+namespace FStu;
 
-namespace FStu
+public sealed partial class MainWindow : Window
 {
-    /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class MainWindow : Window
+    private readonly MainViewModel _viewModel;
+
+    public MainWindow()
     {
-        public MainWindow()
+        InitializeComponent();
+
+        // Initialize services
+        var services = new ServiceCollection();
+        services.AddSingleton<IStorageService, StorageService>();
+        var sp = services.BuildServiceProvider();
+
+        // Note: HttpClient is created fresh per request in ClaudeService to avoid concurrency issues
+        AIServiceFactory.Initialize(new HttpClient());
+        var storageService = sp.GetRequiredService<IStorageService>();
+        _viewModel = new MainViewModel(AIServiceFactory.Instance, storageService);
+
+        navView.SelectionChanged += NavView_SelectionChanged;
+        navView.SelectedItem = navView.MenuItems[0];
+        contentFrame.Navigate(typeof(HomePage), _viewModel);
+    }
+
+    private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
+    {
+        if (args.SelectedItem is NavigationViewItem item)
         {
-            InitializeComponent();
+            var tag = item.Tag?.ToString();
+            switch (tag)
+            {
+                case "HomePage":
+                    contentFrame.Navigate(typeof(HomePage), _viewModel);
+                    break;
+                case "TreePage":
+                    contentFrame.Navigate(typeof(TreePage), _viewModel);
+                    break;
+                case "SettingsPage":
+                    contentFrame.Navigate(typeof(SettingsPage));
+                    break;
+            }
         }
     }
 }

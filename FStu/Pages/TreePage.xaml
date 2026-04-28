@@ -1,0 +1,64 @@
+<Page
+    x:Class="FStu.Pages.TreePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FStu.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Padding="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Knowledge Tree" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <TreeView x:Name="sampleTreeView" Grid.Row="1" SelectionMode="Single" SelectionChanged="SampleTreeView_SelectionChanged"/>
+        </Grid>
+
+        <Grid Grid.Column="1" Padding="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="200"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Content" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Border Grid.Row="1" BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="4" Padding="12">
+                <ScrollViewer>
+                    <TextBlock x:Name="ContentText" TextWrapping="Wrap"/>
+                </ScrollViewer>
+            </Border>
+
+            <TextBlock Grid.Row="2" Text="Practice Questions" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,8"/>
+            <ScrollViewer Grid.Row="3">
+                <StackPanel x:Name="QuestionPanel" Visibility="Collapsed">
+                    <TextBlock x:Name="QuestionText" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <StackPanel x:Name="ChoicePanel" Visibility="Collapsed">
+                        <RadioButton x:Name="Option1" Content="Option 1" Margin="0,4"/>
+                        <RadioButton x:Name="Option2" Content="Option 2" Margin="0,4"/>
+                        <RadioButton x:Name="Option3" Content="Option 3" Margin="0,4"/>
+                        <RadioButton x:Name="Option4" Content="Option 4" Margin="0,4"/>
+                    </StackPanel>
+                    <TextBox x:Name="AnswerInput" PlaceholderText="Enter your answer..." AcceptsReturn="True" TextWrapping="Wrap" Height="60" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="SubmitAnswerBtn" Content="Submit" Margin="0,0,8,0"/>
+                        <Button x:Name="NextQuestionBtn" Content="Next"/>
+                    </StackPanel>
+                    <Border x:Name="FeedbackBorder" Visibility="Collapsed" Margin="0,8,0,0" Padding="12" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="4">
+                        <TextBlock x:Name="FeedbackText" TextWrapping="Wrap" Foreground="White"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

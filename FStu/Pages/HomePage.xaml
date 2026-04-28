@@ -1,0 +1,76 @@
+<Page
+    x:Class="FStu.Pages.HomePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FStu.Pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <ScrollViewer Padding="24">
+        <StackPanel>
+            <TextBlock Text="AI Knowledge Organizer" FontSize="28" FontWeight="Bold" Margin="0,0,0,24"/>
+
+            <TextBox x:Name="PromptInput"
+                     PlaceholderText="Enter prompt or description..."
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     Height="120"
+                     Margin="0,0,0,16"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                <Button x:Name="GeneratePromptBtn" Content="Generate from Prompt" Margin="0,0,8,0"/>
+                <Button x:Name="GeneratePdfBtn" Content="Generate from PDF"/>
+            </StackPanel>
+
+            <TextBlock Text="Saved Knowledge Trees" FontWeight="SemiBold" FontSize="18" Margin="0,0,0,8"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer x:Name="Animated_ScrollViewer"
+                              Grid.Column="0"
+                              Height="200"
+                              Width="350"
+                              ViewChanging="Animated_ScrollViewer_ViewChanging">
+                    <ItemsRepeater x:Name="animatedScrollRepeater">
+                        <ItemsRepeater.ItemTemplate>
+                            <DataTemplate x:DataType="local:KnowledgeTreeItem">
+                                <Button Content="{x:Bind Title}"
+                                        Click="Animated_GotItem"
+                                        GotFocus="Animated_GotItem"
+                                        HorizontalAlignment="Stretch"
+                                        Margin="4"
+                                        Padding="12,8"/>
+                            </DataTemplate>
+                        </ItemsRepeater.ItemTemplate>
+                    </ItemsRepeater>
+                </ScrollViewer>
+
+                <Border x:Name="colorRectangle"
+                        Grid.Column="1"
+                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        Height="180"
+                        Width="180"
+                        Margin="16,0,0,0"
+                        CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock x:Name="SelectedTreeTitle" Text="Select a tree"
+                                   FontSize="16" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="SelectedTreeDate"
+                                   FontSize="12" Foreground="Gray"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock x:Name="StatusText" Text="Ready" Margin="0,16,0,0" Foreground="Gray"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
